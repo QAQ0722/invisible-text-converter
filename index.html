@@ -42,17 +42,17 @@
             <span id="encodedCount">0 個隱形字元</span>
           </div>
 
-          <textarea id="encodedOutput" readonly placeholder="加密後會出現在這裡，雖然中間看起來是空白，但其實有隱形字元。"></textarea>
+          <textarea id="encodedOutput" readonly placeholder="加密後會出現在這裡，雖然看起來是空白，但其實有隱形字元。"></textarea>
 
           <p class="hint">
-            結果會自動包成 <code>&gt;隱形內容&lt;</code>，方便你整段複製。
+            這版不會自動加上 <code>&gt;</code> 和 <code>&lt;</code>，輸出結果只會有隱形字元。
           </p>
         </div>
       </section>
 
       <section class="panel" id="decodePanel">
         <label for="hiddenInput">貼上要解密的內容</label>
-        <textarea id="hiddenInput" placeholder="把包含隱形字元的內容貼到這裡，包含 > < 也沒關係"></textarea>
+        <textarea id="hiddenInput" placeholder="把包含隱形字元的內容貼到這裡"></textarea>
 
         <div class="button-row">
           <button id="decodeBtn">解密文字</button>

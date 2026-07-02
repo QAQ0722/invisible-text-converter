@@ -52,7 +52,8 @@ function encodeText(text) {
     }
   }
 
-  return `>${encoded}<`;
+  // 不加 > <
+  return encoded;
 }
 
 function decodeHiddenText(rawText) {
@@ -110,15 +111,12 @@ function runEncode() {
   if (!text) {
     encodedOutput.value = "";
     encodedCount.textContent = "0 個隱形字元";
-    showToast("請先輸入文字");
     return;
   }
 
   const result = encodeText(text);
   encodedOutput.value = result;
-
-  const hiddenLength = result.length - 2;
-  encodedCount.textContent = `${hiddenLength} 個隱形字元`;
+  encodedCount.textContent = `${result.length} 個隱形字元`;
 }
 
 function runDecode() {
@@ -127,7 +125,6 @@ function runDecode() {
   if (!rawText) {
     decodedOutput.value = "";
     decodedStatus.textContent = "等待解密";
-    showToast("請先貼上內容");
     return;
   }
 
