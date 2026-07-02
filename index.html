@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱形文字轉換器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>隱形文字轉換器</h1>
+        <p>
+          把普通文字轉成看不見的零寬字元，也可以把隱形內容還原成原本的文字。
+        </p>
+      </div>
+
+      <div class="badge">Zero Width Converter</div>
+    </section>
+
+    <section class="content">
+      <div class="tabs">
+        <button class="tab active" id="encodeTab">加密</button>
+        <button class="tab" id="decodeTab">解密</button>
+      </div>
+
+      <section class="panel active" id="encodePanel">
+        <label for="plainInput">輸入要隱形化的文字</label>
+        <textarea id="plainInput" placeholder="例如：你好，這是一段隱形文字"></textarea>
+
+        <div class="button-row">
+          <button id="encodeBtn">轉成隱形文字</button>
+          <button class="soft-btn" id="copyEncodedBtn">複製結果</button>
+          <button class="ghost-btn" id="clearEncodeBtn">清空</button>
+        </div>
+
+        <div class="result-card">
+          <div class="result-head">
+            <h2>加密結果</h2>
+            <span id="encodedCount">0 個隱形字元</span>
+          </div>
+
+          <textarea id="encodedOutput" readonly placeholder="加密後會出現在這裡，雖然中間看起來是空白，但其實有隱形字元。"></textarea>
+
+          <p class="hint">
+            結果會自動包成 <code>&gt;隱形內容&lt;</code>，方便你整段複製。
+          </p>
+        </div>
+      </section>
+
+      <section class="panel" id="decodePanel">
+        <label for="hiddenInput">貼上要解密的內容</label>
+        <textarea id="hiddenInput" placeholder="把包含隱形字元的內容貼到這裡，包含 > < 也沒關係"></textarea>
+
+        <div class="button-row">
+          <button id="decodeBtn">解密文字</button>
+          <button class="soft-btn" id="copyDecodedBtn">複製解密結果</button>
+          <button class="ghost-btn" id="clearDecodeBtn">清空</button>
+        </div>
+
+        <div class="result-card">
+          <div class="result-head">
+            <h2>解密結果</h2>
+            <span id="decodedStatus">等待解密</span>
+          </div>
+
+          <textarea id="decodedOutput" readonly placeholder="解密後的文字會出現在這裡"></textarea>
+
+          <p class="hint">
+            只會讀取零寬字元，其他普通文字會自動忽略。
+          </p>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <div class="info-box">
+          <h3>轉換規則</h3>
+          <p>
+            文字會先轉成 UTF-8 位元組，再把二進位的 0 轉成 U+200B，1 轉成 U+200C。
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>注意</h3>
+          <p>
+            某些網站或聊天軟體可能會刪掉隱形字元，導致解密失敗。
+          </p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已複製</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
